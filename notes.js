@@ -1,4 +1,4 @@
-import {parseReadme,defaultColumns} from './readme.mjs';
+import {parseReadme,defaultColumns} from './readme.mjs?v=pdf-only-1';
 let language='zh',failed=false;
 let catalog={title:'学习笔记',groups:[]},english=null;
 const copy={
