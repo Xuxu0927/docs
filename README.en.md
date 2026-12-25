@@ -4,12 +4,16 @@
 
 ## Mathematics Fundamentals
 
-| No. | Topic | Chinese PDF | English PDF |
-|---|---|---|---|
+[Mathematics PDFs](pdf/数学基础/)
+
+| No. | Topic | Original | Chinese PDF | English PDF |
+|---|---|---|---|---|
 
 ## Communications
 
-| No. | Topic | Chinese PDF | English PDF |
-|---|---|---|---|
+[Communications PDFs](pdf/通信/)
+
+| No. | Topic | Original | Chinese PDF | English PDF |
+|---|---|---|---|---|
 
 [Editing guide](使用说明.md)

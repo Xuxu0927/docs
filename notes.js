@@ -1,11 +1,11 @@
-import {parseReadme,defaultColumns} from './readme.mjs?v=pdf-only-1';
+import {parseReadme,defaultColumns} from './readme.mjs?v=original-1';
 let language='zh',failed=false;
 let catalog={title:'学习笔记',groups:[]},english=null;
 const copy={
   zh:{navigation:'导航',error:'目录加载失败，请检查 README 表格',empty:'暂无 PDF 笔记'},
   en:{navigation:'Navigation',error:'Unable to load the README tables',empty:'No PDF notes yet'},
 };
-const englishColumns=['No.','Topic','Chinese PDF','English PDF'];
+const englishColumns=['No.','Topic','Original','Chinese PDF','English PDF'];
 function translatedGroup(group){
   if(!english)return null;
   const paths=new Set(group.notes.flatMap(n=>n.files.filter(Boolean).map(f=>f.path)));
@@ -52,7 +52,11 @@ function render(){
   const error=document.getElementById('error');error.hidden=!failed;error.textContent=failed?t.error:'';
 }
 document.getElementById('language').addEventListener('click',()=>{language=language==='zh'?'en':'zh';render();});
-async function read(path){const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw new Error();return parseReadme(await response.text());}
+async function read(path, originalLabel) {
+  const response = await fetch(path, {cache:'no-store'});
+  if (!response.ok) throw new Error();
+  return parseReadme(await response.text(), originalLabel);
+}
 render();
 read('./README.md').then(data=>{catalog=data;render();}).catch(()=>{failed=true;render();});
-read('./README.en.md').then(data=>{english=data;render();}).catch(()=>{});
+read('./README.en.md', englishColumns[2]).then(data=>{english=data;render();}).catch(()=>{});

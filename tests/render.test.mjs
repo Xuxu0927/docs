@@ -35,22 +35,22 @@ test('Renders PDF columns and translates categories before the first upload', as
   const columns = () => ids.categories.children[0].children[1].children[0].children[1].children[0].children.map(th => th.textContent);
   assert.equal(ids.heading.textContent, '学习笔记');
   assert.deepEqual(headings(), ['数学基础', '通信']);
-  assert.deepEqual(columns(), ['序号', '主题', '中文 PDF', '英文 PDF']);
+  assert.deepEqual(columns(), ['序号', '主题', '原稿', '中文 PDF', '英文 PDF']);
   ids.language.click();
   assert.equal(ids.heading.textContent, 'Study Notes');
   assert.equal(document.documentElement.lang, 'en');
   assert.deepEqual(headings(), ['Mathematics Fundamentals', 'Communications']);
-  assert.deepEqual(columns(), ['No.', 'Topic', 'Chinese PDF', 'English PDF']);
+  assert.deepEqual(columns(), ['No.', 'Topic', 'Original', 'Chinese PDF', 'English PDF']);
   assert.equal(ids.error.hidden, true);
   ids.language.click();
   assert.equal(document.documentElement.lang, 'zh-CN');
   assert.deepEqual(headings(), ['数学基础', '通信']);
 });
 
-test('Renders an uploaded PDF link and translates its topic on language switch', async () => {
+test('Translates a note with only an original and keeps the download in the third column', async () => {
   const catalog = (category, topic) => [
-    '# 笔记', `## ${category}`, '| No. | Topic | Chinese PDF | English PDF |',
-    '|---|---|---|---|', `| 1 | ${topic} | [PDF](<通信/信号 中文.pdf>) | — |`,
+    '# 笔记', `## ${category}`, '| No. | Topic | Original | Chinese PDF | English PDF |',
+    '|---|---|---|---|---|', `| 1 | ${topic} | [PDF](<pdf/通信/信号 原稿.pdf>) | — | — |`,
   ].join('\n');
   const {ids} = await page({
     './README.md': catalog('通信', '信号'),
@@ -58,14 +58,10 @@ test('Renders an uploaded PDF link and translates its topic on language switch',
   });
   ids.language.click();
   const table = ids.categories.children[0].children[1].children[0];
-  assert.equal(table.children[2].children[0].children[1].textContent, 'Signals');
-  const links = [];
-  function visit(node) {
-    if (node.tag === 'a') links.push(node);
-    node.children.forEach(visit);
-  }
-  visit(ids.categories);
-  assert.equal(links.length, 1);
-  assert.equal(links[0].href, '%E9%80%9A%E4%BF%A1/%E4%BF%A1%E5%8F%B7%20%E4%B8%AD%E6%96%87.pdf');
-  assert.equal(links[0].download, '信号 中文.pdf');
+  const cells = table.children[2].children[0].children;
+  assert.equal(cells[1].textContent, 'Signals');
+  assert.deepEqual(cells.slice(3).map(cell => cell.textContent), ['—', '—']);
+  const link = cells[2].children[0];
+  assert.equal(link.href, encodeURI('pdf/通信/信号 原稿.pdf'));
+  assert.equal(link.download, '信号 原稿.pdf');
 });
