@@ -3,71 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="按学科整理的学习笔记，提供原稿、中文和英文 PDF 下载。">
   <title>学习笔记</title>
   <style>
+    :root {
+      --ink: #191f2b;
+      --blue: #2658bf;
+      --muted: #657080;
+      --line: #e6e9ee;
+      color-scheme: light;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: #fff;
-      color: #222;
-      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-wrap: anywhere;
     }
-    main { max-width: 1180px; margin: 48px auto; padding: 0 24px; }
-    header, nav { display: flex; align-items: center; gap: 20px; }
-    header { justify-content: space-between; margin-bottom: 24px; }
-    h1 { font-size: 24px; font-weight: 600; margin: 0; }
-    h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
-    a, button { color: #0969da; }
-    a { text-underline-offset: 3px; }
-    button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-    :focus-visible { outline: 2px solid #0969da; outline-offset: 4px; }
-    .category + .category { margin-top: 30px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
-    caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    th, td { border: 1px solid #ddd; padding: 12px 16px; }
-    th { font-weight: 600; white-space: nowrap; }
-    th:first-child { width: 13%; }
-    th:nth-child(2) { width: 33%; }
-    th:nth-child(n+3) { width: 18%; }
-    td { overflow-wrap: anywhere; }
-    .missing { color: #999; }
-    #error { font-size: 13px; color: #666; margin: 12px 0 0; }
-    @media (max-width: 760px) {
-      th, td { padding: 10px 8px; }
-      th { white-space: normal; }
-      th:first-child { width: 15%; }
-      th:nth-child(2) { width: 28%; }
-      th:nth-child(n+3) { width: 19%; }
-      html:lang(en) table { min-width: 418px; }
+    main { max-width: 992px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 48px) 48px; }
+    header, nav, .brand, .subject, .downloads { display: flex; align-items: center; }
+    header {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 21px;
+      border-bottom: 1px solid var(--ink);
     }
-    @media (max-width: 600px) {
-      main { margin: 24px auto; padding: 0 16px; }
-      h1 { font-size: 21px; }
-      nav { gap: 14px; }
+    .brand { gap: 12px; }
+    .brand svg { width: 34px; height: 34px; color: var(--blue); }
+    h1, h2 { margin: 0; line-height: 1.35; letter-spacing: .015em; }
+    h1 { font-size: clamp(24px, 3.4vw, 30px); font-weight: 650; }
+    h2 { font-size: 20px; font-weight: 600; }
+    svg { display: block; flex-shrink: 0; }
+    a, button {
+      color: inherit;
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: none;
+      text-decoration: none;
+      text-underline-offset: 4px;
+      cursor: pointer;
     }
-    @media (max-width: 480px) {
-      th, td { padding: 10px 5px; font-size: 14px; }
-      html:lang(en) table { min-width: 365px; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    a:hover, button:hover { color: var(--blue); text-decoration: underline; }
+    nav { gap: 18px; color: #424c5a; font-size: 14px; white-space: nowrap; }
+    nav a { gap: 3px; }
+    nav span { height: 13px; border-left: 1px solid #d8dde4; }
+    .category { margin-top: 24px; }
+    .category + .category { margin-top: 29px; }
+    .subject { gap: 13px; min-height: 57px; padding-bottom: 9px; border-bottom: 1px solid #d7dce3; }
+    .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .curve { margin-left: auto; width: 128px; max-width: 36%; height: 46px; color: var(--blue); opacity: .8; }
+    .category.empty { margin-top: 42px; }
+    .empty .curve { width: 185px; height: 67px; }
+    .placeholder, #error, noscript { color: var(--muted); font-size: 14px; margin: 15px 0; }
+    #error a, noscript a { color: var(--blue); text-decoration: underline; }
+    ol { list-style: none; padding: 0; margin: 0; }
+    li {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) minmax(252px, 37%);
+      align-items: center;
+      min-height: 55px;
+      padding-block: 5px;
+      border-bottom: 1px solid var(--line);
+    }
+    html:lang(en) li { grid-template-columns: 42px minmax(0, 1fr) minmax(268px, 42%); }
+    .number { color: var(--muted); font: 13px/1.5 Consolas, monospace; letter-spacing: .02em; }
+    .topic { font-size: 16px; font-weight: 500; line-height: 1.5; padding-right: 16px; }
+    .downloads { justify-content: space-between; gap: 8px; font-size: 14px; color: var(--blue); }
+    .downloads > * { width: 64px; white-space: nowrap; }
+    html:lang(en) .downloads > * { width: 82px; font-size: 13px; }
+    .downloads a:hover { background: #f0f4fc; }
+    .missing { color: #919baa; text-align: center; }
+    .unavailable { color: var(--muted); font-size: 14px; }
+    @media (pointer: coarse) {
+      a, button { min-width: 44px; min-height: 44px; }
+    }
+    @media (max-width: 610px) {
+      main { padding: 21px 18px 32px; }
+      header { gap: 7px; padding-bottom: 15px; }
+      .brand { gap: 7px; }
+      .brand svg { width: 27px; height: 27px; }
+      h1 { font-size: 22px; }
+      h2 { font-size: 18px; }
+      nav { font-size: 13px; gap: 10px; }
+      .category, .category + .category { margin-top: 22px; }
+      .category.empty { margin-top: 28px; }
+      .subject { gap: 10px; min-height: 48px; padding-bottom: 5px; }
+      .count { font-size: 12px; }
+      .curve, .empty .curve { width: 105px; height: 40px; max-width: 28%; }
+      li, html:lang(en) li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        padding: 12px 0 5px;
+      }
+      .topic { padding-right: 0; }
+      .downloads { grid-column: 2; justify-content: flex-start; gap: 0 16px; flex-wrap: wrap; }
+      .downloads a, html:lang(en) .downloads a { width: auto; min-width: 50px; min-height: 44px; justify-content: flex-start; }
+      .missing { display: none; }
+      .unavailable { grid-column: 2; margin: 6px 0; }
+    }
+    @media (max-width: 460px) {
+      html:lang(en) .curve { display: none; }
+    }
+    @media (max-width: 390px) {
+      main { padding-inline: 14px; }
+      h1 { font-size: 20px; }
+      nav { gap: 7px; }
+      nav svg { display: none; }
+      .downloads { column-gap: 10px; }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1 id="heading">学习笔记</h1>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5 15.5 5v22L3 31.5zM20 9.5 32.5 5v22L20 31.5z"/>
+          <path d="m7.2 14.2 4.4-1.6M7.2 19.5l4.4-1.6m12.6-3.7 4.4-1.6m-4.4 6.9 4.4-1.6"/>
+        </svg>
+        <h1 id="heading">学习笔记</h1>
+      </div>
       <nav aria-label="导航">
-        <a href="https://github.com/Xuxu0927/docs">GitHub</a>
         <button type="button" id="language" aria-label="Switch to English">English</button>
+        <span aria-hidden="true"></span>
+        <a href="https://github.com/Xuxu0927/docs" target="_blank" rel="noopener">GitHub
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11 12 4M5 4h7v7"/>
+          </svg>
+        </a>
       </nav>
     </header>
     <div id="categories"></div>
-    <p id="error" role="alert" hidden></p>
+    <p id="error" role="alert" hidden>
+      <span></span>
+      <a href="https://github.com/Xuxu0927/docs#readme">GitHub</a>
+    </p>
+    <noscript>请启用 JavaScript 或访问 <a href="https://github.com/Xuxu0927/docs#readme">GitHub 笔记目录</a>。</noscript>
   </main>
+  <template id="download-icon">
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 2v8m-3-3 3 3 3-3M2.5 10.5v3h11v-3"/>
+    </svg>
+  </template>
   <script type="module">
-    const defaultColumns = ['序号', '主题', '原稿', '中文 PDF', '英文 PDF'];
-    const englishColumns = ['No.', 'Topic', 'Original', 'Chinese PDF', 'English PDF'];
-
     function localFile(value) {
       let path;
       try {
@@ -91,10 +178,10 @@
       if (!value || ['—', '-', '待补充', 'Coming soon'].includes(value)) return null;
       const link = value.match(/^\[([^\]]+)\]\((?:<([^>]+)>|([^\s]+))\)$/);
       if (!link) throw new Error('文件单元格请填写 PDF 链接');
-      return {label: link[1], path: localFile(link[2] || link[3])};
+      return localFile(link[2] || link[3]);
     }
 
-    function parseReadme(source, originalLabel = defaultColumns[2]) {
+    function parseReadme(source) {
       const result = {title: '', groups: []};
       const lines = source.replace(/\r/g, '').split('\n');
       let group = null;
@@ -120,7 +207,7 @@
           continue;
         }
         if (category) {
-          group = {name: category[1], columns: [...defaultColumns], notes: []};
+          group = {name: category[1], notes: []};
           result.groups.push(group);
           tableWidth = 0;
           continue;
@@ -136,16 +223,13 @@
         if (separator?.every(cell => /^:?-{3,}:?$/.test(cell))) {
           if (tableWidth) throw new Error('每个分类请使用一张表格');
           tableWidth = row.length;
-          if (![4, defaultColumns.length].includes(tableWidth) || separator.length !== tableWidth) {
+          if (![4, 5].includes(tableWidth) || separator.length !== tableWidth) {
             throw new Error('目录表格须保留五列');
           }
           if (!group) {
             group = {name: '', notes: []};
             result.groups.push(group);
           }
-          // Four-column catalogs predate the original PDF slot.
-          if (tableWidth === 4) row.splice(2, 0, originalLabel);
-          group.columns = row;
           i++;
           continue;
         }
@@ -153,6 +237,7 @@
         if (row.length !== tableWidth) throw new Error('目录行须与表头列数一致，新目录使用五列');
         if (row.every(cell => !cell)) continue;
         if (!row[1]) throw new Error('请填写主题名称');
+        // Four-column catalogs predate the original PDF slot.
         if (tableWidth === 4) row.splice(2, 0, '—');
         group.notes.push({
           number: row[0] || String(group.notes.length + 1),
@@ -164,20 +249,28 @@
     }
 
     const copy = {
-      zh: {navigation: '导航', error: '目录加载失败，请检查 README 表格', empty: '暂无 PDF 笔记'},
-      en: {navigation: 'Navigation', error: 'Unable to load the README tables', empty: 'No PDF notes yet'},
+      zh: {
+        navigation: '导航', error: '目录加载失败，请访问', empty: '暂无 PDF 笔记',
+        versions: ['原稿', '中文', '英文'], unavailable: '暂无 PDF', download: '下载',
+        count: n => n + ' 篇',
+      },
+      en: {
+        navigation: 'Navigation', error: 'Unable to load the catalog. View it on', empty: 'No PDF notes yet',
+        versions: ['Original', 'Chinese', 'English'], unavailable: 'No PDF yet', download: 'Download',
+        count: n => n + (n === 1 ? ' note' : ' notes'),
+      },
     };
     let language = 'zh';
-    let catalog = {title: '学习笔记', groups: []};
+    let catalog = null;
     let english = null;
     let failed = false;
 
     function translatedGroup(group, index) {
       if (!english) return null;
-      const paths = new Set(group.notes.flatMap(note => note.files.filter(Boolean).map(file => file.path)));
+      const paths = new Set(group.notes.flatMap(note => note.files.filter(Boolean)));
       const match = english.groups.find(candidate =>
         candidate.name === group.name ||
-        candidate.notes.some(note => note.files.some(file => file && paths.has(file.path)))
+        candidate.notes.some(note => note.files.some(file => file && paths.has(file)))
       );
       if (match || paths.size) return match;
       // Empty categories have no PDF paths, so match them by position.
@@ -187,7 +280,7 @@
 
     function translatedNote(note, group) {
       return group?.notes.find(candidate =>
-        candidate.files.some(file => file && note.files.some(other => other?.path === file.path))
+        candidate.files.some(file => file && note.files.includes(file))
       );
     }
 
@@ -197,64 +290,104 @@
       return node;
     }
 
-    function downloadCell(file) {
-      const cell = element('td');
-      if (file) {
-        const link = element('a', file.label);
-        const parts = file.path.split('/');
+    function subjectCurve(name) {
+      const math = /数学|mathematics/i.test(name);
+      if (!math && !/通信|通讯|communications/i.test(name)) return null;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'curve');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('viewBox', '0 0 162 56');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      for (let j = 0; j < 8; j++) {
+        const line = document.createElementNS(ns, 'polyline');
+        const points = [];
+        for (let x = 0; x <= 160; x++) {
+          const t = (x - 80) / 80;
+          const y = math
+            ? 47 - j * .6 - (30 + 1.6 * j) * Math.exp(-Math.pow((t - (j - 3.5) * .075) * 3.45, 2))
+            : 28 + Math.sin(17 * t + j * .205) * Math.exp(-t * t * 3.6) * (22 - j * .95);
+          points.push((x + 1) + ',' + y.toFixed(2));
+        }
+        line.setAttribute('points', points.join(' '));
+        line.setAttribute('stroke-opacity', j === 4 ? .96 : .2 + j * .052);
+        line.setAttribute('stroke-width', j === 4 ? 1.65 : .9);
+        svg.append(line);
+      }
+      return svg;
+    }
+
+    function downloads(note, title) {
+      const labels = copy[language];
+      if (!note.files.some(Boolean)) {
+        const pending = element('span', labels.unavailable);
+        pending.className = 'unavailable';
+        return pending;
+      }
+      const links = element('div');
+      links.className = 'downloads';
+      note.files.forEach((file, i) => {
+        if (!file) {
+          const missing = element('span', '—');
+          missing.className = 'missing';
+          missing.setAttribute('aria-hidden', 'true');
+          links.append(missing);
+          return;
+        }
+        const version = labels.versions[i];
+        const link = element('a', version);
+        const parts = file.split('/');
         link.href = parts.map(encodeURIComponent).join('/');
         link.download = parts.at(-1);
-        cell.append(link);
-      } else {
-        cell.textContent = '—';
-        cell.className = 'missing';
-      }
-      return cell;
+        link.setAttribute('aria-label', [labels.download, title, version, 'PDF'].join(' '));
+        link.append(document.getElementById('download-icon').content.cloneNode(true));
+        links.append(link);
+      });
+      return links;
     }
 
     function renderGroup(group, index) {
       const en = language === 'en';
       const translation = en ? translatedGroup(group, index) : null;
       const name = translation?.name || group.name;
-      const columns = en ? translation?.columns || englishColumns : group.columns;
       const section = element('section');
       section.className = 'category';
-      if (name) section.append(element('h2', name));
-
-      const wrap = element('div');
-      wrap.className = 'table-wrap';
-      wrap.tabIndex = 0;
-      wrap.setAttribute('role', 'region');
-      wrap.setAttribute('aria-label', name || document.title);
-      const table = element('table');
-      const head = element('thead');
-      const header = element('tr');
-      for (const label of columns) {
-        const cell = element('th', label);
-        cell.scope = 'col';
-        header.append(cell);
+      if (name) {
+        const header = element('div');
+        header.className = 'subject';
+        const heading = element('h2', name);
+        heading.id = 'subject-' + index;
+        section.setAttribute('aria-labelledby', heading.id);
+        header.append(heading);
+        if (group.notes.length) {
+          const count = element('span', copy[language].count(group.notes.length));
+          count.className = 'count';
+          header.append(count);
+        }
+        const curve = subjectCurve(group.name);
+        if (curve) header.append(curve);
+        section.append(header);
       }
-      head.append(header);
-
-      const body = element('tbody');
-      if (!group.notes.length && !failed) {
-        const row = element('tr');
-        const cell = element('td', copy[language].empty);
-        cell.colSpan = columns.length;
-        cell.className = 'missing';
-        row.append(cell);
-        body.append(row);
+      if (!group.notes.length) {
+        section.classList.add('empty');
+        const message = element('p', copy[language].empty);
+        message.className = 'placeholder';
+        section.append(message);
+        return section;
       }
+      const list = element('ol');
       for (const note of group.notes) {
-        const row = element('tr');
+        const row = element('li');
         const title = translatedNote(note, translation)?.title || note.title;
-        row.append(element('td', note.number), element('td', title));
-        for (const file of note.files) row.append(downloadCell(file));
-        body.append(row);
+        const num = element('span', /^\d$/.test(note.number) ? '0' + note.number : note.number);
+        num.className = 'number';
+        const topic = element('span', title);
+        topic.className = 'topic';
+        row.append(num, topic, downloads(note, title));
+        list.append(row);
       }
-      table.append(element('caption', name || document.title), head, body);
-      wrap.append(table);
-      section.append(wrap);
+      section.append(list);
       return section;
     }
 
@@ -262,25 +395,27 @@
     function render() {
       const en = language === 'en';
       document.documentElement.lang = en ? 'en' : 'zh-CN';
-      document.title = en ? english?.title || catalog.title : catalog.title;
+      document.title = en ? english?.title || 'Study Notes' : catalog?.title || '学习笔记';
       document.getElementById('heading').textContent = document.title;
       document.querySelector('nav').setAttribute('aria-label', copy[language].navigation);
       languageButton.textContent = en ? '简体中文' : 'English';
       languageButton.setAttribute('aria-label', en ? '切换为简体中文' : 'Switch to English');
 
       const container = document.getElementById('categories');
-      const groups = catalog.groups.length ? catalog.groups : [{name: '', columns: defaultColumns, notes: []}];
       container.replaceChildren();
-      groups.forEach((group, index) => container.append(renderGroup(group, index)));
+      if (catalog) {
+        const groups = catalog.groups.length ? catalog.groups : [{name: '', notes: []}];
+        groups.forEach((group, index) => container.append(renderGroup(group, index)));
+      }
       const error = document.getElementById('error');
       error.hidden = !failed;
-      error.textContent = failed ? copy[language].error : '';
+      error.querySelector('span').textContent = failed ? copy[language].error : '';
     }
 
-    async function read(path, originalLabel) {
+    async function read(path) {
       const response = await fetch(path, {cache: 'no-store'});
       if (!response.ok) throw new Error('目录加载失败');
-      return parseReadme(await response.text(), originalLabel);
+      return parseReadme(await response.text());
     }
 
     languageButton.addEventListener('click', () => {
@@ -294,7 +429,7 @@
       failed = true;
       render();
     });
-    read('./README.en.md', englishColumns[2]).then(data => {
+    read('./README.en.md').then(data => {
       english = data;
       if (language === 'en') render();
     }).catch(() => {

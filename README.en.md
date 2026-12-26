@@ -4,7 +4,7 @@
 
 ## Mathematics Fundamentals
 
-[Mathematics PDFs](pdf/数学基础/)
+[Mathematics PDFs](pdf/数学/)
 
 | No. | Topic | Original | Chinese PDF | English PDF |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Original only
 All three versions
 
 ```text
-| 1 | Linear Algebra | [PDF](pdf/数学基础/线性代数_原稿.pdf) | [PDF](pdf/数学基础/线性代数_中文.pdf) | [PDF](pdf/数学基础/线性代数_英文.pdf) |
+| 1 | Linear Algebra | [PDF](pdf/数学/线性代数_原稿.pdf) | [PDF](pdf/数学/线性代数_中文.pdf) | [PDF](pdf/数学/线性代数_英文.pdf) |
 ```
 
 Enclose paths containing spaces in angle brackets. For a new category, create a folder under `pdf/` and copy a heading, folder link and five-column table into both catalogs.
